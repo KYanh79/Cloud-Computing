@@ -1,0 +1,28 @@
+--- HƯỚNG DẪN CHẠY DỰ ÁN DÀNH CHO BẠN BÈ ---
+
+YÊU CẦU DUY NHẤT:
+- Máy bạn CHỈ CẦN cài phần mềm Docker (Docker Desktop) và Node.js.
+- Không cần cài đặt Java, Maven, MySQL hay Redis! Mọi thứ đã được đóng gói tự động.
+
+BƯỚC 1: CẤU HÌNH KHÓA BÍ MẬT (QUAN TRỌNG)
+1. Trong thư mục gốc của dự án này, tìm file có tên `.env.example`.
+2. Đổi tên file đó thành `.env` (chỉ có dấu chấm và chữ env).
+3. Mở file `.env` bằng Notepad và dán các mã bảo mật (Access Key, Secret Key của Cloud và khóa JWT) mà Thắng gửi cho bạn vào đó rồi lưu lại.
+
+BƯỚC 2: KHỞI ĐỘNG HỆ THỐNG BACKEND, DATABASE, REDIS (Chỉ 1 nút bấm)
+1. Mở Terminal hoặc CMD (Command Prompt) tại chính thư mục chứa dự án này.
+2. Gõ lệnh: 
+   docker-compose up -d --build
+3. Đợi vài phút để Docker tự động tải MySQL, tải Redis và tự động Build code Java chạy lên. 
+4. Hệ thống Backend đã chạy xong ở cổng: http://localhost:8080
+
+BƯỚC 3: KHỞI ĐỘNG GIAO DIỆN FRONTEND
+1. Mở một Terminal/CMD mới, di chuyển vào trong thư mục "FE".
+2. Gõ lệnh: 
+   npm install 
+   (chờ nó tải thư viện)
+3. Gõ tiếp lệnh: 
+   npm run dev
+4. Trình duyệt sẽ mở giao diện Web. Bạn có thể đăng ký tài khoản và dùng thử!
+
+Lưu ý: Để tắt toàn bộ hệ thống (kể cả Database), gõ lệnh: docker-compose down
